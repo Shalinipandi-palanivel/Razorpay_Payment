@@ -1,0 +1,276 @@
+.payment-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #fdf7e3; /* Light cream backdrop */
+  padding: 20px;
+}
+
+.payment-card {
+  max-width: 1000px;
+  width: 100%;
+  border-radius: 20px;
+  overflow: hidden;
+  display: flex;
+  flex-wrap: wrap;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* 🔸 Left Panel – Gold Gradient Animated */
+.left-panel {
+  flex: 1;
+  background: linear-gradient(135deg, #b57f00, #f2c94c, #e5a600);
+  border-radius: 20px 0 0 20px;
+  background-size: 200% 200%;
+  animation: waveGold 8s ease-in-out infinite alternate;
+  color: #fff;
+  padding: 40px 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+@keyframes waveGold {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* 💰 Amount Box */
+.amount-box {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.05));
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 16px;
+  padding: 18px 35px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 20px rgba(245, 187, 0, 0.4);
+  transition: all 0.3s ease-in-out;
+  color: #fff;
+}
+
+.amount-box:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 25px rgba(255, 215, 0, 0.6);
+}
+
+/* Currency Symbol */
+.currency {
+  font-size: 1.8rem;
+  font-weight: 600;
+  margin-right: 6px;
+  color: white;
+  text-shadow: 0 0 12px rgba(255, 230, 0, 0.7);
+}
+
+/* Amount Value */
+.price {
+  font-size: 2.5rem;
+  font-weight: 800;
+  background: white;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* 💳 Visa Card – Golden Theme */
+.visa-card {
+  background: linear-gradient(135deg, #ffcc00, #eb8f04);
+  box-shadow: 0 5px 25px rgba(71, 45, 5, 0.4);
+  border-radius: 15px;
+  padding: 25px;
+  margin-top: 50px;
+  color: white;
+  width: 300px;
+  text-align: left;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.visa-card::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.2), transparent 60%);
+  animation: rotateGlow 6s linear infinite;
+}
+
+@keyframes rotateGlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.visa-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 35px rgba(255, 204, 0, 0.6);
+}
+
+.visa-card .chip {
+  width: 45px;
+  height: 30px;
+  background: linear-gradient(135deg, #fff4b2, #f5c400);
+  border-radius: 6px;
+  margin-bottom: 15px;
+}
+
+.visa-card .card-number {
+  font-size: 1.1rem;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+}
+
+.visa-card .card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.visa-card img {
+  width: 45px;
+  filter: brightness(1.2);
+}
+
+/* 🔸 Right Panel */
+.right-panel {
+  flex: 1;
+  background: #fffdf5;
+  border-radius: 0 20px 20px 0;
+  padding: 50px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.form-label {
+  font-weight: bold;
+}
+
+/* Proceed Button */
+.proceed-btn {
+  background: linear-gradient(135deg, #ffcc00, #e5a600);
+  color: white;
+  border-radius: 30px;
+  padding: 10px;
+  border: none;
+  transition: all 0.3s ease;
+}
+
+.proceed-btn:hover {
+  background: linear-gradient(135deg, #ffd84c, #ffb800);
+  box-shadow: 0 4px 20px rgba(255, 204, 0, 0.5);
+}
+
+/* Social Icons */
+.social-icons {
+  text-align: center;
+  margin-top: 50px;
+}
+
+.social-icons a {
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  margin-right: 18px;
+}
+
+.social-icons a:hover {
+  transform: scale(1.2);
+  opacity: 0.8;
+}
+
+/* =====================
+   🔹 RESPONSIVE DESIGN
+===================== */
+
+/* Medium Devices (Tablets) */
+@media (max-width: 992px) {
+  .payment-card {
+    flex-direction: column;
+  }
+
+  .left-panel,
+  .right-panel {
+    border-radius: 20px;
+    padding: 40px 20px;
+  }
+
+  .left-panel {
+    order: 1;
+  }
+
+  .right-panel {
+    order: 2;
+  }
+
+  .visa-card {
+    margin-top: 60px;
+    width: 260px;
+  }
+
+  .amount-box {
+    padding: 15px 30px;
+  }
+}
+
+/* Small Devices (Phones) */
+@media (max-width: 576px) {
+  .payment-container {
+    padding: 10px;
+  }
+
+  .payment-card {
+    border-radius: 15px;
+  }
+
+  .left-panel {
+    text-align: center;
+    padding: 30px 15px;
+  }
+
+  .visa-card {
+    width: 220px;
+    margin-top: 50px;
+  }
+
+  .amount-box {
+    padding: 12px 25px;
+  }
+
+  .price {
+    font-size: 2rem;
+  }
+
+  .currency {
+    font-size: 1.4rem;
+  }
+
+  .right-panel {
+    padding: 30px 20px;
+  }
+
+  .proceed-btn {
+    font-size: 1rem;
+    padding: 8px;
+  }
+
+  .social-icons a {
+    font-size: 1.5rem;
+    margin: 0 10px;
+  }
+}  

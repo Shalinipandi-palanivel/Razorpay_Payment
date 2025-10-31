@@ -1,0 +1,25 @@
+
+.goBackButton {
+    background-color: rgb(5, 4, 66);
+    background-size: 200% auto;
+    border: 1px solid rgb(5, 30, 77);
+    width: 200px;
+    border-radius: 20px;
+    font-size: 20px;
+    padding: 10px;
+    margin: 20px;
+    color: white;
+}
+
+.goBackButton:hover {
+    background-position: right center;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.goBackButton:active {
+    -webkit-background-clip: unset;
+    background-clip: unset;
+    -webkit-text-fill-color: unset;
+}
